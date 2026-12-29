@@ -261,8 +261,7 @@ biocatalyst/
 dashboard/app.py      local Flask board
 web/                  static site published to Vercel
 logs/                 forward logs (verdicts, sentiment), committed nightly
-api/refresh.js        Vercel Cron -> workflow_dispatch
-.github/workflows/    nightly refresh
+.github/workflows/    daily refresh, on GitHub's own schedule
 ```
 
 Deployment and the nightly refresh are documented in [DEPLOY.md](DEPLOY.md).

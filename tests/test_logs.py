@@ -1,4 +1,5 @@
 import datetime as dt
+import json
 import sys, pathlib
 import pandas as pd
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
@@ -131,6 +132,12 @@ def test_workflow_commits_logs_and_guards_against_shrinking():
     wf = (ROOT / ".github" / "workflows" / "refresh.yml").read_text()
     assert "git add web/board.json logs/" in wf
     assert "Refuse to shrink the forward logs" in wf
+
+
+def test_github_schedule_is_the_only_daily_trigger():
+    wf = (ROOT / ".github" / "workflows" / "refresh.yml").read_text()
+    assert '\n  schedule:\n    - cron: "23 11 * * *"\n' in wf
+    assert "crons" not in json.loads((ROOT / "vercel.json").read_text())
 
 
 def test_na_string_labels_survive_the_csv_round_trip(tmp_path, monkeypatch):

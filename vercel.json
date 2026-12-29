@@ -12,11 +12,5 @@
         }
       ]
     }
-  ],
-  "crons": [
-    {
-      "path": "/api/refresh",
-      "schedule": "23 11 * * *"
-    }
   ]
 }
